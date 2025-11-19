@@ -1,0 +1,94 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  scroll-behavior: smooth;
+}
+.fade-in { animation: fadeIn 1s; }
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+.float-animation {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Loading Screen - Kept in CSS as it requires complex pseudo-elements */
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  background: #000;
+  margin: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+}
+.loader {
+  width: 100px;
+  aspect-ratio: 1;
+  padding: 10px;
+  box-sizing: border-box;
+  display: grid;
+  background: #000;
+  filter: blur(5px) contrast(10) hue-rotate(300deg);
+  mix-blend-mode: lighten;
+}
+.loader:before,
+.loader:after{ 
+  content: "";
+  grid-area: 1/1; 
+  width: 40px;
+  height: 40px;
+  background: #ffffff;
+  animation: l7 2s infinite;
+}
+.loader:after{ 
+  animation-delay: -1s;
+}
+@keyframes l7{
+  0%   {transform: translate(   0,0)}
+  25%  {transform: translate(100%,0)}
+  50%  {transform: translate(100%,100%)}
+  75%  {transform: translate(   0,100%)}
+  100% {transform: translate(   0,0)}
+}
+
+/* Active nav link styling */
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+
+/* Scroll Animation States (kept in CSS for cleaner triggers) */
+.scroll-animate, .scroll-animate-left, .scroll-animate-right, .scroll-animate-scale {
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.scroll-animate { transform: translateY(30px); }
+.scroll-animate.animate { opacity: 1; transform: translateY(0); }
+
+.scroll-animate-left { transform: translateX(-30px); }
+.scroll-animate-left.animate { opacity: 1; transform: translateX(0); }
+
+.scroll-animate-right { transform: translateX(30px); }
+.scroll-animate-right.animate { opacity: 1; transform: translateX(0); }
+
+.scroll-animate-scale { transform: scale(0.9); }
+.scroll-animate-scale.animate { opacity: 1; transform: scale(1); }
+
+/* Staggered delays */
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+.delay-500 { transition-delay: 0.5s; }
